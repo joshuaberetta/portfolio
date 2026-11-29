@@ -13,7 +13,7 @@ export interface Section {
 }
 
 export interface SiteContent {
-  site: { title: string; cv?: string };
+  site: { title: string; cv?: string; goatcounter?: string };
   header: {
     image: string;
     name: string;
