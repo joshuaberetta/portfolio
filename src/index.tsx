@@ -2,6 +2,9 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
+import { initAnalytics } from "./shared/analytics";
+
+initAnalytics();
 
 // Mobile keyboards cover the bottom of the page without shrinking it (iOS
 // Safari ignores dvh for the keyboard), which hides the prompt. Size the
