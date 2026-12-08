@@ -7,6 +7,8 @@ export interface Section {
   label: string;
   hint?: string;
   body: string;
+  /** Replaces `body` in the simple view, where there's nowhere to type. */
+  simple?: string;
   files?: { file: string; fileName: string; fileSize: number; label: string }[];
   /** Country names for a world map under the body, "Country (note)" allowed. */
   map?: { lived: string[]; visited: string[] };

@@ -11,9 +11,9 @@ export function savedTheme(): Theme {
   return THEMES.includes(saved as Theme) ? (saved as Theme) : THEMES[0];
 }
 
-export function applyTheme(theme: Theme) {
+export function applyTheme(theme: Theme, save = true) {
   document.documentElement.dataset.theme = theme;
-  localStorage.setItem(KEY, theme);
+  if (save) localStorage.setItem(KEY, theme);
   const bg = getComputedStyle(document.documentElement)
     .getPropertyValue("--bg")
     .trim();

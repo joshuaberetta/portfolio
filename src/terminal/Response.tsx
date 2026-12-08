@@ -2,7 +2,7 @@ import React from "react";
 
 import { Line, Span, lineLength } from "./markdown";
 
-function renderSpan(span: Span, text: string, key: number) {
+export function renderSpan(span: Span, text: string, key: number) {
   const className =
     [span.bold && "b", span.italic && "i", span.code && "code"]
       .filter(Boolean)

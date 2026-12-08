@@ -11,6 +11,8 @@ if (vv) {
   const root = document.documentElement;
   const fit = () => {
     root.style.setProperty("--vvh", `${vv.height}px`);
+    // The simple view is an ordinary page that scrolls.
+    if (root.dataset.view === "simple") return;
     // iOS scrolls the page to reveal the focused input; undo it, since the
     // screen now fits above the keyboard anyway.
     if (window.scrollY !== 0) window.scrollTo(0, 0);

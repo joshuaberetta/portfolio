@@ -67,7 +67,7 @@ function paneRects(layout: Layout, rect: Rect = { x: 0, y: 0, w: 100, h: 100 }):
 }
 
 /** The whole screen: panes in their layout, with the tmux status bar below. */
-const Tmux: React.FC = () => {
+const Tmux: React.FC<{ onSimple: () => void }> = ({ onSimple }) => {
   const [layout, setLayout] = useState<Layout>({ pane: 0 });
   const [activePane, setActivePane] = useState(0);
   const [theme, setTheme] = useState<Theme>(savedTheme);
@@ -137,6 +137,12 @@ const Tmux: React.FC = () => {
   return (
     <div className="screen">
       <title>{SITE.site.title}</title>
+      <div className="topbar">
+        <span className="dim">Not a terminal person?</span>
+        <button className="button" onClick={onSimple}>
+          Simple view
+        </button>
+      </div>
       <div className={order.length > 1 ? "layout multi" : "layout"}>
         {paneRects(layout)
           .sort(([a], [b]) => a - b)
@@ -164,6 +170,7 @@ const Tmux: React.FC = () => {
                 panes={order.length}
                 theme={theme}
                 onTheme={setTheme}
+                onSimple={onSimple}
                 onActivate={() => setActivePane(id)}
                 onTmux={(action) => act(action, id)}
               />

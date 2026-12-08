@@ -70,6 +70,7 @@ const help = (): ShellResult => ({
     "**commands**",
     ...(travelSection ? [`- \`/${travelSection.key} list\` · every country, by continent`] : []),
     "- `/theme [name]` · switch colour scheme",
+    "- `/simple` · read this as a normal web page",
     "- `/clear` · clear the screen",
     "- `/help` · this list",
     "",
@@ -234,7 +235,7 @@ export function runShell(text: string, ctx: ShellContext): ShellResult {
   return { md: `nosh: command not found: ${name}\n\nTry \`! help\`.` };
 }
 
-// Slash commands that aren't sections; the pane handles /theme and /clear.
+// Slash commands that aren't sections; the pane handles /theme, /simple and /clear.
 const SLASH: Record<string, (args: string[]) => ShellResult> = { help, travel };
 
 /** A `/command` that isn't a section, e.g. `/travel list` or `/help`. */
@@ -275,7 +276,7 @@ export function completions(input: string): { word: string; matches: string[] } 
   } else if (bang) {
     candidates = words[0] === "tmux" ? ["split-window", "kill-pane", "list-sessions"] : files;
   } else if (words.length === 1) {
-    candidates = [...SITE.sections.map((s) => s.key), "theme", "clear", ...Object.keys(SLASH)]
+    candidates = [...SITE.sections.map((s) => s.key), "theme", "simple", "clear", ...Object.keys(SLASH)]
       .map((k) => `/${k}`);
   } else if (words[0] === "/theme") {
     candidates = [...THEMES];

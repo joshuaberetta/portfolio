@@ -54,14 +54,20 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,700;1,400&display=swap"
       rel="stylesheet"
     />
     <title>Joshua Beretta · Humanitarian Programs Lead at Kobo</title>
     <script>
-      // apply the saved theme before first paint, so there's no flash
+      // apply the saved view and theme before first paint, so there's no flash
+      // (see src/shared/view.ts)
       try {
         var t = localStorage.getItem("theme");
+        var v = new URLSearchParams(location.search).get("view") || localStorage.getItem("view");
+        if (v === "simple") {
+          document.documentElement.dataset.view = v;
+          t = "paper";
+        }
         if (t) document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>

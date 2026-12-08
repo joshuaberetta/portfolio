@@ -198,6 +198,48 @@ body {
   animation: none;
 }
 
+/* the way out to the simple view, above the panes */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5ch;
+  padding: 0.4rem 1ch;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+}
+
+.button {
+  display: inline-block;
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--accent);
+  padding: 0.2rem 1.5ch;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover,
+.button:focus-visible {
+  color: var(--bg);
+  background: var(--accent);
+  outline: none;
+}
+
+/* "next section" after an answer */
+.guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2ch;
+  margin: 0 0 1rem;
+  padding-left: 2ch;
+}
+.guide p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 .welcome {
   margin-bottom: 1rem;
 }
@@ -610,4 +652,103 @@ html[data-theme="amber"] .option.on .cmd,
 html[data-theme="phosphor"] .chip.on,
 html[data-theme="amber"] .chip.on {
   color: var(--select);
+}
+
+/* the simple view: the same content as an ordinary page */
+html[data-view="simple"] {
+  --dim: #6b6455; /* darker than the paper theme's, for small text */
+  --accent: #a94c2b;
+  height: auto;
+  scroll-padding-top: 4rem;
+}
+html[data-view="simple"] :is(body, #root) {
+  height: auto;
+}
+html[data-view="simple"] body {
+  overflow: visible;
+  font: 17px/1.65 "IBM Plex Sans", system-ui, sans-serif;
+}
+.simple {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 5rem;
+}
+.simple > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.simple > header > div {
+  flex: 1 1 16rem;
+}
+.simple > header img {
+  border-radius: 50%;
+}
+.simple h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+.simple > header p {
+  margin: 0.25rem 0 0;
+  color: var(--dim);
+}
+.simple .button {
+  font-size: 0.9rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 4px;
+}
+.simple > nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 0.9rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+.simple > nav a {
+  color: var(--fg);
+  padding: 0.6rem 0;
+  text-decoration: none;
+}
+.simple > nav a:hover {
+  color: var(--accent);
+}
+.simple section {
+  padding-top: 2rem;
+}
+.simple h2 {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+.simple section p {
+  margin: 1rem 0 0.4rem;
+}
+.simple ul {
+  margin: 0.4rem 0 1rem;
+  padding-left: 1.3rem;
+}
+.simple li {
+  margin: 0.25rem 0;
+}
+.simple .link {
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.simple .travel {
+  padding: 0;
+  font-size: 0.9rem;
+}
+.simple summary {
+  margin-top: 1rem;
+  color: var(--blue);
+  cursor: pointer;
 }

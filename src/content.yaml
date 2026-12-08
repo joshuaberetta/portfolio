@@ -33,6 +33,8 @@ window: "joshua"
 # body is light markdown:
 #   **bold**  *italic*  `code`  [text](https://link)
 #   lines starting with "- " are bullets, a blank line is a paragraph break
+# simple (optional) replaces body in the simple view, for text that mentions
+# typing commands.
 # files (optional) are downloads listed after the body; `file` is in assets/.
 sections:
   - key: about
@@ -147,6 +149,8 @@ sections:
     hint: "where I've lived and been"
     body: |
       Places I've called home, and places the work (or the backpack) has taken me. Hover or tap a country, or type `/travel list` for the full list by continent.
+    simple: |
+      Places I've called home, and places the work (or the backpack) has taken me.
     # Country names as on the map (the build lists them if one doesn't match).
     # "Country (note)" adds a note, shown when the country is hovered.
     map:

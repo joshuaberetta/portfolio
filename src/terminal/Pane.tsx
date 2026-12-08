@@ -24,8 +24,8 @@ interface Entry {
   phase: "thinking" | "streaming" | "done";
   started: number;
   finished?: number;
-  /** A section's map, shown once its text has streamed in. */
-  map?: Section["map"];
+  /** The section this answers with, for its map and the next-section button. */
+  section?: Section;
 }
 
 /** A section's body, plus its downloads as link bullets. */
@@ -86,6 +86,8 @@ interface PaneProps {
   panes: number;
   theme: Theme;
   onTheme: (theme: Theme) => void;
+  /** Leave the terminal for the simple page. */
+  onSimple: () => void;
   onActivate: () => void;
   onTmux: (action: TmuxAction) => void;
 }
@@ -108,6 +110,9 @@ const Pane: React.FC<PaneProps> = (props) => {
   const nextId = useRef(0);
   const pane = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
+  // Following the "next" buttons: new output stops scrolling once its first
+  // line reaches the top, so long sections are read from the start.
+  const guided = useRef(false);
   const inputEl = useRef<HTMLInputElement>(null);
   const touch = useMemo(coarsePointer, []);
   const pastPrompts = useRef<string[]>([]);
@@ -125,24 +130,29 @@ const Pane: React.FC<PaneProps> = (props) => {
       );
   const expanded = !shellMode && (listOpen || input !== "");
 
-  const submit = useCallback((text: string, lines?: Line[]) => {
+  const submit = useCallback((text: string, answer?: Section) => {
     setInput("");
     setHighlight(0);
     setListOpen(false);
     setCandidates([]);
     stick.current = true;
+    guided.current = false;
     const trimmed = text.trim();
+    if (trimmed === "/simple") {
+      latest.current.onSimple();
+      return;
+    }
     // `! ls` runs a shell command; anything else is a /command or a question.
     const shell = trimmed.match(/^!\s*(.*)$/)?.[1];
-    const section = shell === undefined ? findSection(text) : undefined;
-    if (section) history.replaceState(null, "", `#${section.key}`);
+    const section = answer ?? (shell === undefined ? findSection(text) : undefined);
+    if (section && !answer) history.replaceState(null, "", `#${section.key}`);
     if (/^(\/|!\s*)(clear|cls)$/.test(trimmed)) {
       setEntries([]);
       history.replaceState(null, "", location.pathname);
       return;
     }
     pastPrompts.current.push(text);
-    let body = lines ?? (section && sectionLines(section));
+    let body = section && sectionLines(section);
     const themeCmd = trimmed.match(/^\/theme(?:\s+(\S+))?$/);
     if (!body && themeCmd) {
       const next = resolveTheme(themeCmd[1], latest.current.theme);
@@ -173,7 +183,7 @@ const Pane: React.FC<PaneProps> = (props) => {
     }
     // Sections and questions "think" first; commands answer straight away.
     const thinks =
-      Boolean(section) || Boolean(lines) || (shell === undefined && !trimmed.startsWith("/"));
+      Boolean(section) || (shell === undefined && !trimmed.startsWith("/"));
     const total = totalLength(body);
     const instant = reducedMotion();
     setEntries((prev) => [
@@ -188,7 +198,7 @@ const Pane: React.FC<PaneProps> = (props) => {
         phase: instant ? "done" : thinks ? "thinking" : "streaming",
         started: Date.now(),
         finished: instant ? Date.now() : undefined,
-        map: section?.map,
+        section,
       },
     ]);
   }, []);
@@ -205,10 +215,10 @@ const Pane: React.FC<PaneProps> = (props) => {
     const fromHash = findSection(location.hash.slice(1));
     const introSection = SITE.sections.find((s) => s.key === SITE.intro.section);
     const text = fromHash ? `/${fromHash.key}` : SITE.intro.prompt;
-    const lines = fromHash ? undefined : introSection && sectionLines(introSection);
+    const answer = fromHash ? undefined : introSection;
     if (reducedMotion()) {
       setIntroTyping(false);
-      submit(text, lines);
+      submit(text, answer);
       return;
     }
     let i = 0;
@@ -219,7 +229,7 @@ const Pane: React.FC<PaneProps> = (props) => {
         clearInterval(t);
         setTimeout(() => {
           setIntroTyping(false);
-          submit(text, lines);
+          submit(text, answer);
         }, 250);
       }
     }, 55);
@@ -267,22 +277,28 @@ const Pane: React.FC<PaneProps> = (props) => {
     );
   }, [active]);
 
+  const follow = useCallback(() => {
+    const el = pane.current;
+    if (!el || !stick.current) return;
+    const bottom = el.scrollHeight - el.clientHeight;
+    const newest = [...el.querySelectorAll(".entry")].at(-1);
+    const top = newest
+      ? el.scrollTop + newest.getBoundingClientRect().top - el.getBoundingClientRect().top
+      : bottom;
+    el.scrollTop = guided.current ? Math.min(bottom, top) : bottom;
+  }, []);
+
   // Keep the newest output in view unless the reader has scrolled up, also
   // when the pane shrinks because another one was split off it.
-  useEffect(() => {
-    const el = pane.current;
-    if (el && stick.current) el.scrollTop = el.scrollHeight;
-  }, [entries, focused]);
+  useEffect(follow, [entries, focused, follow]);
 
   useEffect(() => {
     const el = pane.current;
     if (!el) return;
-    const observer = new ResizeObserver(() => {
-      if (stick.current) el.scrollTop = el.scrollHeight;
-    });
+    const observer = new ResizeObserver(follow);
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [follow]);
 
   // Focus the prompt once a response finishes, except on touch screens where
   // that would pop up the keyboard.
@@ -294,6 +310,8 @@ const Pane: React.FC<PaneProps> = (props) => {
     if (!focused) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      // Buttons outside the prompt and menu press themselves.
+      if (e.key === "Enter" && (e.target as Element).closest(".button")) return;
       if (busy) {
         if (e.key === "Escape") skip();
         return;
@@ -361,6 +379,15 @@ const Pane: React.FC<PaneProps> = (props) => {
     if (el) stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
   };
 
+  // After a section, offer the one that follows it in content.yaml, so the
+  // whole site can be read by pressing one button.
+  const step = active?.section ? SITE.sections.indexOf(active.section) : -1;
+  const next = step >= 0 ? SITE.sections[step + 1] : undefined;
+  const goNext = (section: Section) => {
+    choose(section);
+    guided.current = true;
+  };
+
   const { header } = SITE;
   return (
     <div className="term" onPointerDown={onActivate}>
@@ -402,8 +429,12 @@ const Pane: React.FC<PaneProps> = (props) => {
               {e.prompt}
             </div>
             {e.phase !== "thinking" && <Response lines={e.lines} shown={e.shown} />}
-            {e.phase === "done" && e.map && (
-              <TravelMap lived={e.map.lived} visited={e.map.visited} touch={touch} />
+            {e.phase === "done" && e.section?.map && (
+              <TravelMap
+                lived={e.section.map.lived}
+                visited={e.section.map.visited}
+                touch={touch}
+              />
             )}
             {e.phase === "done" && e.finished && (
               <div className="done dim">
@@ -414,6 +445,23 @@ const Pane: React.FC<PaneProps> = (props) => {
             )}
           </section>
         ))}
+        {!busy && step >= 0 && (
+          <div className="guide">
+            {entries.length === 1 && next && (
+              <p>New here? No typing needed, just press the button to look around.</p>
+            )}
+            {next ? (
+              <button className="button" onClick={() => goNext(next)}>
+                Next: {next.label} →
+              </button>
+            ) : (
+              <span>That's the last section. Thanks for stopping by!</span>
+            )}
+            <span className="dim">
+              {step + 1} of {SITE.sections.length}
+            </span>
+          </div>
+        )}
         {active && active.phase !== "done" && (
           <Spinner
             key={active.id}
@@ -432,7 +480,7 @@ const Pane: React.FC<PaneProps> = (props) => {
             <span className="cursor" />
             {!input && !busy && (
               <span className="placeholder">
-                {touch ? " tap a command below" : " type a /command, or ! for shell"}
+                {touch ? " tap a section below" : " click a section below, or type a /command"}
               </span>
             )}
           </span>
@@ -521,6 +569,7 @@ const Pane: React.FC<PaneProps> = (props) => {
                   ["←→", "select"],
                   ["↓", "details"],
                   ["enter", "open"],
+                  ["!", "shell"],
                   [`1-${Math.min(9, SITE.sections.length)}`, "jump"],
                 ]
         ).map(([key, action]) => (
