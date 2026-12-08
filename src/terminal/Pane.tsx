@@ -6,9 +6,10 @@ import Spinner from "./Spinner";
 import TravelMap from "./TravelMap";
 import { clock } from "./StatusBar";
 import { Line, chunkStops, parseMarkdown, totalLength } from "./markdown";
-import { TmuxAction, answerPrompt, completions, runShell, runSlash } from "./shell";
+import { TmuxAction, answerPrompt, commandName, completions, runShell, runSlash } from "./shell";
 import { THEMES, Theme, resolveTheme } from "./themes";
 import { SITE, Section } from "../shared/siteContent";
+import { track, trackLink } from "../shared/analytics";
 
 const reducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -67,6 +68,7 @@ function commonPrefix(items: string[]) {
 
 /** Start a download, or open an external page in a new tab. */
 function fetchFile({ href, fileName }: { href: string; fileName?: string }) {
+  trackLink(href, fileName);
   const a = document.createElement("a");
   a.href = href;
   if (fileName) a.download = fileName;
@@ -130,7 +132,8 @@ const Pane: React.FC<PaneProps> = (props) => {
       );
   const expanded = !shellMode && (listOpen || input !== "");
 
-  const submit = useCallback((text: string, answer?: Section) => {
+  /** Run what was typed. `auto` is the intro on page load, not the visitor. */
+  const submit = useCallback((text: string, answer?: Section, auto = false) => {
     setInput("");
     setHighlight(0);
     setListOpen(false);
@@ -146,6 +149,14 @@ const Pane: React.FC<PaneProps> = (props) => {
     const shell = trimmed.match(/^!\s*(.*)$/)?.[1];
     const section = answer ?? (shell === undefined ? findSection(text) : undefined);
     if (section && !answer) history.replaceState(null, "", `#${section.key}`);
+    if (!auto) {
+      // Names only, never the visitor's own words.
+      if (section) track(`section/${section.key}`, section.label);
+      else if (shell !== undefined) track(`shell/${commandName(shell)}`);
+      else if (trimmed.startsWith("/"))
+        track(`slash/${commandName(trimmed.slice(1), true)}`);
+      else track("question");
+    }
     if (/^(\/|!\s*)(clear|cls)$/.test(trimmed)) {
       setEntries([]);
       history.replaceState(null, "", location.pathname);
@@ -218,7 +229,7 @@ const Pane: React.FC<PaneProps> = (props) => {
     const answer = fromHash ? undefined : introSection;
     if (reducedMotion()) {
       setIntroTyping(false);
-      submit(text, answer);
+      submit(text, answer, true);
       return;
     }
     let i = 0;
@@ -229,7 +240,7 @@ const Pane: React.FC<PaneProps> = (props) => {
         clearInterval(t);
         setTimeout(() => {
           setIntroTyping(false);
-          submit(text, answer);
+          submit(text, answer, true);
         }, 250);
       }
     }, 55);

@@ -238,6 +238,21 @@ export function runShell(text: string, ctx: ShellContext): ShellResult {
 // Slash commands that aren't sections; the pane handles /theme, /simple and /clear.
 const SLASH: Record<string, (args: string[]) => ShellResult> = { help, travel };
 
+/**
+ * The name of the command in `text`, for analytics: a known command's name,
+ * or "unknown" so nothing a visitor typed is ever sent.
+ */
+export function commandName(text: string, slash = false): string {
+  const [name = "", sub] = text.trim().toLowerCase().split(/\s+/);
+  if (slash) {
+    if (name === "travel" && sub === "list") return "travel list";
+    return Object.hasOwn(SLASH, name) || name === "theme" || name === "clear"
+      ? name
+      : "unknown";
+  }
+  return Object.hasOwn(COMMANDS, name) ? name : "unknown";
+}
+
 /** A `/command` that isn't a section, e.g. `/travel list` or `/help`. */
 export function runSlash(text: string): ShellResult {
   const [name, ...args] = text.trim().slice(1).split(/\s+/);

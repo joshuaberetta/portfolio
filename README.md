@@ -43,6 +43,7 @@ With `npm run dev` running, changes to `content.yaml` show up in the browser str
 ## Project layout
 
 - `src/terminal/`: the terminal page: `Tmux.tsx` (pane layout, `ctrl+b` keys, theme and status bar), `Pane.tsx` (one session: menu, keyboard and streaming), `PixelAvatar.tsx` (pixelates the profile photo on a canvas), `Response.tsx`, `Spinner.tsx`, `StatusBar.tsx` and the markdown parser.
+- `src/shared/analytics.ts`: GoatCounter visitor counts (see Analytics).
 - `src/terminal/TravelMap.tsx`: the `/travel` map. It draws `src/terminal/world-grid.json`, a coarse grid of countries in the Equal Earth projection with each country's continent, made by `node scripts/world-grid.mjs` from Natural Earth and `world-countries` data, with the UK split into England, Scotland, Wales and Northern Ireland (`scripts/uk-nations.json`). `src/terminal/travel.ts` reads the places and builds `/travel list`. Rerun that only to change the grid size.
 - `src/terminal/shell.ts`: the hidden shell commands, run with a leading `!` like in Claude Code (`! help`, `! ls`, `! cat`, `! sudo`, `! vim`, `! neofetch`…). Add one by adding an entry to `COMMANDS`; slash commands that aren't sections (`/help`, `/travel list`) live in `SLASH`.
 - `src/terminal/themes.ts`: theme names for `/theme`; their colours are CSS variables in `src/index.css`.
@@ -52,6 +53,14 @@ With `npm run dev` running, changes to `content.yaml` show up in the browser str
 - `assets/`: profile picture and research PDFs referenced from `content.yaml`.
 - `index.html`: the HTML entry point.
 - `public/`: static assets and `CNAME`.
+
+## Analytics
+
+Visits are counted with [GoatCounter](https://www.goatcounter.com): no cookies and nothing personal stored, so no consent banner is needed. Stats are at `https://<code>.goatcounter.com`, where the code is `site.goatcounter` in `content.yaml`; leave it empty to turn counting off. The script lives in `src/shared/analytics.ts`.
+
+- Each page load is a visit, with its referrer and the `#section` a link opened on.
+- Events: sections opened (`section/travel`), slash and shell commands by name (`slash/travel list`, `shell/sudo`), `question` for free text, switching views (`view/simple`, `view/terminal`), downloads (`download/…`) and links to other sites (`outbound/linkedin.com`, `outbound/email`). What a visitor types is never sent: anything that isn't a known command is `unknown`.
+- Nothing is counted in `npm run dev` or on localhost. To stop counting your own visits, open [joshuaberetta.com/#toggle-goatcounter](https://joshuaberetta.com/#toggle-goatcounter) once in each browser (open it again to undo).
 
 ## Deployment
 

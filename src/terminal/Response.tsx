@@ -1,6 +1,7 @@
 import React from "react";
 
 import { Line, Span, lineLength } from "./markdown";
+import { trackLink } from "../shared/analytics";
 
 export function renderSpan(span: Span, text: string, key: number) {
   const className =
@@ -15,6 +16,7 @@ export function renderSpan(span: Span, text: string, key: number) {
         href={span.href}
         className="link"
         download={span.download}
+        onClick={() => trackLink(span.href!, span.download)}
         target={external ? "_blank" : undefined}
         rel={external ? "noreferrer" : undefined}
       >

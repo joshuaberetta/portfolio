@@ -8,6 +8,9 @@ site:
   title: "Joshua Beretta"
   # Where `! wget cv.pdf` sends people for the latest CV.
   cv: "https://cv.joshuaberetta.com"
+  # GoatCounter site code for visitor counts (stats at
+  # https://<code>.goatcounter.com). Leave empty to turn counting off.
+  goatcounter: "joshuaberetta"
 
 # The header next to the pixel avatar.
 header:
@@ -209,6 +212,7 @@ sections:
         - Sweden (Stockholm)
         - Switzerland (Geneva)
         - Tanzania
+        - Thailand
         - Turkey
         - United Arab Emirates
         - United States (Boston)

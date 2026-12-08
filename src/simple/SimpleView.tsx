@@ -5,6 +5,7 @@ import { renderSpan } from "../terminal/Response";
 import { Line, parseMarkdown } from "../terminal/markdown";
 import { applyTheme } from "../terminal/themes";
 import { travelList } from "../terminal/travel";
+import { trackLink } from "../shared/analytics";
 import { SITE, Section } from "../shared/siteContent";
 
 const spans = (line: Line) => line.spans.map((s, i) => renderSpan(s, s.text, i));
@@ -46,7 +47,13 @@ const SectionBlock: React.FC<{ section: Section }> = ({ section }) => (
     <h2>{section.label}</h2>
     <Prose source={section.simple ?? section.body} />
     {section.files?.map((f) => (
-      <a key={f.file} className="button" href={f.file} download={f.fileName}>
+      <a
+        key={f.file}
+        className="button"
+        href={f.file}
+        download={f.fileName}
+        onClick={() => trackLink(f.file, f.fileName)}
+      >
         {f.label}
       </a>
     ))}

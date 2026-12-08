@@ -2,6 +2,7 @@ import React, { useCallback, useLayoutEffect, useState } from "react";
 
 import SimpleView from "./simple/SimpleView";
 import Tmux from "./terminal/Tmux";
+import { track } from "./shared/analytics";
 import { View, initialView, saveView } from "./shared/view";
 
 const App: React.FC = () => {
@@ -14,6 +15,7 @@ const App: React.FC = () => {
 
   const open = useCallback((next: View) => {
     saveView(next);
+    track(`view/${next}`);
     setView(next);
   }, []);
 
