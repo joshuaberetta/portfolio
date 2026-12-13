@@ -444,6 +444,7 @@ const Pane: React.FC<PaneProps> = (props) => {
               <TravelMap
                 lived={e.section.map.lived}
                 visited={e.section.map.visited}
+                now={e.section.map.now}
                 touch={touch}
               />
             )}

@@ -347,6 +347,16 @@ body {
 .travel-map g.lived {
   fill: var(--accent);
 }
+/* where I am right now (the map's `now`): blinks like a cursor */
+.travel-map g.now {
+  fill: var(--shell);
+  animation: here 1.2s steps(1) infinite;
+}
+@keyframes here {
+  50% {
+    opacity: 0.3;
+  }
+}
 .travel-map g.on {
   fill: var(--fg);
 }
@@ -371,6 +381,9 @@ body {
 }
 .swatch.land {
   color: color-mix(in srgb, var(--dim) 30%, transparent);
+}
+.swatch.now {
+  color: var(--shell);
 }
 @keyframes scan-in {
   from {
@@ -641,7 +654,8 @@ div.option {
 
 @media (prefers-reduced-motion: reduce) {
   .cursor,
-  .travel-map {
+  .travel-map,
+  .travel-map g.now {
     animation: none;
   }
 }

@@ -24,15 +24,18 @@ const MARKER_REACH = 2;
 interface TravelMapProps {
   lived: string[];
   visited: string[];
+  /** Where I am right now; that country blinks. */
+  now?: { country: string; since?: string };
   touch: boolean;
 }
 
 /** A dot-matrix world map: where I've lived, where I've been. */
-const TravelMap: React.FC<TravelMapProps> = ({ lived, visited, touch }) => {
+const TravelMap: React.FC<TravelMapProps> = ({ lived, visited, now, touch }) => {
   const places: Map<number, Place> = useMemo(
-    () => placesOf({ lived, visited }),
-    [lived, visited]
+    () => placesOf({ lived, visited, now }),
+    [lived, visited, now]
   );
+  const here = [...places.entries()].find(([, p]) => p.now)?.[0];
 
   // Countries too small for a cell of their own get one near their centre,
   // but only when they're on the map, so they don't punch holes in others.
@@ -134,6 +137,7 @@ const TravelMap: React.FC<TravelMapProps> = ({ lived, visited, touch }) => {
             key={id}
             className={[
               places.get(id)?.status ?? "land",
+              id === here && "now",
               id === hover && "on",
             ]
               .filter(Boolean)
@@ -154,6 +158,7 @@ const TravelMap: React.FC<TravelMapProps> = ({ lived, visited, touch }) => {
                   {" "}
                   · {shown.status}
                   {shown.note && ` · ${shown.note}`}
+                  {shown.now && " · here now"}
                 </span>
               ) : (
                 <span className="dim"> · not yet</span>
@@ -176,12 +181,18 @@ const TravelMap: React.FC<TravelMapProps> = ({ lived, visited, touch }) => {
           <span>
             <span className="swatch land">■</span> not yet
           </span>
+          {here !== undefined && (
+            <span>
+              <span className="swatch now">■</span> now · {NAMES[here]}
+            </span>
+          )}
         </div>
       </figcaption>
 
       <div className="sr-only">
         <p>Lived in: {sorted("lived").join(", ")}.</p>
         <p>Visited: {sorted("visited").join(", ")}.</p>
+        {here !== undefined && <p>Right now: {NAMES[here]}.</p>}
       </div>
     </figure>
   );

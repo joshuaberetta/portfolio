@@ -151,12 +151,20 @@ sections:
     label: "Travel"
     hint: "where I've lived and been"
     body: |
-      Places I've called home, and places the work (or the backpack) has taken me. Hover or tap a country, or type `/travel list` for the full list by continent.
+      Places I've called home, and places the work (or the backpack) has taken me. Right now I'm in **{now}**.
+
+      Hover or tap a country, or type `/travel list` for the full list by continent.
     simple: |
-      Places I've called home, and places the work (or the backpack) has taken me.
+      Places I've called home, and places the work (or the backpack) has taken me. Right now I'm in **{now}**.
     # Country names as on the map (the build lists them if one doesn't match).
     # "Country (note)" adds a note, shown when the country is hovered.
     map:
+      # Where I am right now: the country only, since the site is public.
+      # It blinks on the map, fills in {now} in the text above, and answers
+      # the hidden /where command. `since` is the date I last updated it.
+      now:
+        country: Thailand
+        since: "2026-12-13"
       lived:
         - Albania
         - Austria

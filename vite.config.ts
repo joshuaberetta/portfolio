@@ -40,12 +40,15 @@ function assetProblem(name: string): string | null {
 function mapProblems(content: unknown): string[] {
   const { names } = JSON.parse(fs.readFileSync(WORLD_GRID, "utf8"));
   const known = new Set<string>(names);
-  const sections = (content as { sections?: { key: string; map?: Record<string, string[]> }[] })
+  type MapField = string[] | { country?: string } | undefined;
+  const sections = (content as { sections?: { key: string; map?: Record<string, MapField> }[] })
     .sections ?? [];
   const problems: string[] = [];
   for (const section of sections) {
-    for (const [list, entries] of Object.entries(section.map ?? {})) {
-      for (const entry of entries ?? []) {
+    for (const [list, field] of Object.entries(section.map ?? {})) {
+      // `now: { country, since }` names one country; the others are lists.
+      const entries = Array.isArray(field) ? field : field ? [field.country ?? ""] : [];
+      for (const entry of entries) {
         const name = entry.replace(/\s*\(.*\)\s*$/, "").trim();
         if (!known.has(name)) {
           const near = names.filter((n: string) =>

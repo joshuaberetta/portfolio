@@ -33,6 +33,7 @@ Everything on the page lives in [`src/content.yaml`](src/content.yaml). Edit tha
 - Each entry under `sections` becomes a `/command` in the menu. `body` is light markdown: `**bold**`, `*italic*`, `` `code` ``, `[text](url)`, `- ` bullets and blank-line paragraph breaks.
 - Downloads go under a section's `files`, each with a `file` in `assets/` and a `label`.
 - A section's `map` draws a dot-matrix world map under its body (used by `/travel`): `lived` and `visited` are country names, and `"Country (note)"` adds a note shown on hover. A name the map doesn't know fails the build and suggests close matches. `/travel list` lists them by continent, with counts.
+- The map's `now` is where I am right now: `country` (country level only, the site is public) and `since`, the date it was last set. That country blinks on the map, `{now}` in any section's text is replaced with it, and the hidden `/where` command (or typing "where is josh?") reveals it. When I move, change those two lines; a country that isn't in `visited` yet still counts as visited.
 - A section's optional `simple` replaces its `body` in the simple view, for text that mentions typing commands.
 - `intro` is the question typed in on first load and which section answers it. A link like `/#research` opens that section instead.
 - Put images and PDFs in `assets/` and refer to them by file name in an `image:` or `file:` field. Spaces in names are fine.
@@ -45,7 +46,7 @@ With `npm run dev` running, changes to `content.yaml` show up in the browser str
 - `src/terminal/`: the terminal page: `Tmux.tsx` (pane layout, `ctrl+b` keys, theme and status bar), `Pane.tsx` (one session: menu, keyboard and streaming), `PixelAvatar.tsx` (pixelates the profile photo on a canvas), `Response.tsx`, `Spinner.tsx`, `StatusBar.tsx` and the markdown parser.
 - `src/shared/analytics.ts`: GoatCounter visitor counts (see Analytics).
 - `src/terminal/TravelMap.tsx`: the `/travel` map. It draws `src/terminal/world-grid.json`, a coarse grid of countries in the Equal Earth projection with each country's continent, made by `node scripts/world-grid.mjs` from Natural Earth and `world-countries` data, with the UK split into England, Scotland, Wales and Northern Ireland (`scripts/uk-nations.json`). `src/terminal/travel.ts` reads the places and builds `/travel list`. Rerun that only to change the grid size.
-- `src/terminal/shell.ts`: the hidden shell commands, run with a leading `!` like in Claude Code (`! help`, `! ls`, `! cat`, `! sudo`, `! vim`, `! neofetch`…). Add one by adding an entry to `COMMANDS`; slash commands that aren't sections (`/help`, `/travel list`) live in `SLASH`.
+- `src/terminal/shell.ts`: the hidden shell commands, run with a leading `!` like in Claude Code (`! help`, `! ls`, `! cat`, `! sudo`, `! vim`, `! neofetch`…). Add one by adding an entry to `COMMANDS`; slash commands that aren't sections (`/help`, `/travel list`, `/where`) live in `SLASH`.
 - `src/terminal/themes.ts`: theme names for `/theme`; their colours are CSS variables in `src/index.css`.
 - `src/simple/SimpleView.tsx`: the simple view. `src/shared/view.ts` picks and remembers which view to show.
 - `src/content.yaml`: all site text (see above).

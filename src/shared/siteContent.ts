@@ -11,7 +11,12 @@ export interface Section {
   simple?: string;
   files?: { file: string; fileName: string; fileSize: number; label: string }[];
   /** Country names for a world map under the body, "Country (note)" allowed. */
-  map?: { lived: string[]; visited: string[] };
+  map?: {
+    lived: string[];
+    visited: string[];
+    /** Where I am right now, country only; `since` is when it was last set. */
+    now?: { country: string; since?: string };
+  };
 }
 
 export interface SiteContent {
@@ -29,4 +34,20 @@ export interface SiteContent {
   sections: Section[];
 }
 
-export const SITE = content as SiteContent;
+const raw = content as SiteContent;
+
+/** Where I am right now, from the travel map's `now`, if one is set. */
+export const NOW = raw.sections.find((s) => s.map?.now)?.map?.now;
+
+/** Fill `{now}` in section text with the current country. */
+const fill = (text: string | undefined) =>
+  text && NOW ? text.replaceAll("{now}", NOW.country) : text;
+
+export const SITE: SiteContent = {
+  ...raw,
+  sections: raw.sections.map((s) => ({
+    ...s,
+    body: fill(s.body)!,
+    simple: fill(s.simple),
+  })),
+};

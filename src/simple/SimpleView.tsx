@@ -62,6 +62,7 @@ const SectionBlock: React.FC<{ section: Section }> = ({ section }) => (
         <TravelMap
           lived={section.map.lived}
           visited={section.map.visited}
+          now={section.map.now}
           touch={window.matchMedia("(pointer: coarse)").matches}
         />
         <details>

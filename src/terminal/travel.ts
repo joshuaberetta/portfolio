@@ -13,6 +13,8 @@ export interface Place {
   status: Status;
   /** Cities or regions, from "Country (note)" in content.yaml. */
   note?: string;
+  /** Where I am right now (the map's `now`). */
+  now?: boolean;
 }
 
 /** "Sweden (Stockholm)" → ["Sweden", "Stockholm"] */
@@ -31,7 +33,39 @@ export function placesOf(map: NonNullable<Section["map"]>): Map<number, Place> {
       if (id >= 0) out.set(id, { status, note });
     }
   }
+  // The current country counts as visited even before it's listed.
+  const here = map.now ? NAMES.indexOf(map.now.country) : -1;
+  if (here >= 0) out.set(here, { status: "visited", ...out.get(here), now: true });
   return out;
+}
+
+/** "2026-12-13" → "13 Dec 2026" */
+export function formatDay(iso: string): string {
+  const d = new Date(`${iso}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+/** The hidden `/where` command: where I am right now, country only. */
+export function whereIs(now: NonNullable<Section["map"]>["now"]): string {
+  if (!now) {
+    return "**Where is Josh?**\n\nNo signal. The backpack has gone quiet. Try `/contact`.";
+  }
+  return [
+    "**Where is Josh?**",
+    "",
+    "`locating backpack… triangulating airport wifi… cross-checking coffee receipts…`",
+    "",
+    `📍 Last seen in **${now.country}**${now.since ? ` · as of ${formatDay(now.since)}` : ""}`,
+    "",
+    "*Country level only. I'm probably packing again by the time you read this.*",
+    "*Type `/travel` to see it blink on the map.*",
+  ].join("\n");
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;

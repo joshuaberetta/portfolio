@@ -1,8 +1,8 @@
 // Hidden shell commands: anything typed at the prompt that isn't a section.
 // Each returns a markdown reply, and may ask for a download or a pane change.
-import { SITE } from "../shared/siteContent";
+import { NOW, SITE } from "../shared/siteContent";
 import { THEMES } from "./themes";
-import { travelList } from "./travel";
+import { travelList, whereIs } from "./travel";
 
 /** Pane changes a command can ask the tmux layout for. */
 export type TmuxAction = "split-h" | "split-v" | "kill";
@@ -235,8 +235,11 @@ export function runShell(text: string, ctx: ShellContext): ShellResult {
   return { md: `nosh: command not found: ${name}\n\nTry \`! help\`.` };
 }
 
+/** `/where`: a mystery command, left out of /help on purpose. */
+const where = (): ShellResult => ({ md: whereIs(NOW) });
+
 // Slash commands that aren't sections; the pane handles /theme, /simple and /clear.
-const SLASH: Record<string, (args: string[]) => ShellResult> = { help, travel };
+const SLASH: Record<string, (args: string[]) => ShellResult> = { help, travel, where };
 
 /**
  * The name of the command in `text`, for analytics: a known command's name,
@@ -263,6 +266,8 @@ export function runSlash(text: string): ShellResult {
 
 /** Plain text, neither a /command nor a `!` shell command. */
 export function answerPrompt(text: string): ShellResult {
+  // "where is josh?", "where's joshua", "where are you"… gets the /where answer
+  if (/^\s*where(\s+is|['’]s|\s+are)?\s+(josh|joshua|you)\b/i.test(text)) return where();
   const [name] = text.trim().split(/\s+/);
   if (COMMANDS[name.toLowerCase()]) {
     return {
