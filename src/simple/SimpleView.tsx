@@ -4,9 +4,9 @@ import TravelMap from "../terminal/TravelMap";
 import { renderSpan } from "../terminal/Response";
 import { Line, parseMarkdown } from "../terminal/markdown";
 import { applyTheme } from "../terminal/themes";
-import { travelList } from "../terminal/travel";
+import { travelList, whereIs } from "../terminal/travel";
 import { trackLink } from "../shared/analytics";
-import { SITE, Section } from "../shared/siteContent";
+import { NOW, SITE, Section } from "../shared/siteContent";
 
 const spans = (line: Line) => line.spans.map((s, i) => renderSpan(s, s.text, i));
 
@@ -106,6 +106,12 @@ const SimpleView: React.FC<{ onTerminal: () => void }> = ({ onTerminal }) => {
         ))}
       </nav>
       <main>
+        {/* The hidden /where answer, only for a #where link (joshuaberetta.com/#where). */}
+        {location.hash.toLowerCase() === "#where" && (
+          <section id="where">
+            <Prose source={whereIs(NOW, true)} />
+          </section>
+        )}
         {SITE.sections.map((s) => (
           <SectionBlock key={s.key} section={s} />
         ))}

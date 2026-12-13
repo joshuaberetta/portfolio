@@ -52,9 +52,9 @@ export function formatDay(iso: string): string {
 }
 
 /** The hidden `/where` command: where I am right now, country only. */
-export function whereIs(now: NonNullable<Section["map"]>["now"]): string {
+export function whereIs(now: NonNullable<Section["map"]>["now"], simple = false): string {
   if (!now) {
-    return "**Where is Josh?**\n\nNo signal. The backpack has gone quiet. Try `/contact`.";
+    return `**Where is Josh?**\n\nNo signal. The backpack has gone quiet. Try ${simple ? "[Contact](#contact)" : "`/contact`"}.`;
   }
   return [
     "**Where is Josh?**",
@@ -64,7 +64,9 @@ export function whereIs(now: NonNullable<Section["map"]>["now"]): string {
     `📍 Last seen in **${now.country}**${now.since ? ` · as of ${formatDay(now.since)}` : ""}`,
     "",
     "*Country level only. I'm probably packing again by the time you read this.*",
-    "*Type `/travel` to see it blink on the map.*",
+    simple
+      ? "*It blinks on the map under [Travel](#travel).*"
+      : "*Type `/travel` to see it blink on the map.*",
   ].join("\n");
 }
 

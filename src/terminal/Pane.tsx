@@ -149,6 +149,8 @@ const Pane: React.FC<PaneProps> = (props) => {
     const shell = trimmed.match(/^!\s*(.*)$/)?.[1];
     const section = answer ?? (shell === undefined ? findSection(text) : undefined);
     if (section && !answer) history.replaceState(null, "", `#${section.key}`);
+    // /where gets a link of its own too, to share: joshuaberetta.com/#where
+    else if (/^\/where$/i.test(trimmed)) history.replaceState(null, "", "#where");
     if (!auto) {
       // Names only, never the visitor's own words.
       if (section) track(`section/${section.key}`, section.label);
@@ -223,10 +225,12 @@ const Pane: React.FC<PaneProps> = (props) => {
   // prompt and send it, as if someone had just asked.
   useEffect(() => {
     if (!intro) return;
-    const fromHash = findSection(location.hash.slice(1));
+    const hash = location.hash.slice(1).toLowerCase();
+    const fromHash = findSection(hash);
     const introSection = SITE.sections.find((s) => s.key === SITE.intro.section);
-    const text = fromHash ? `/${fromHash.key}` : SITE.intro.prompt;
-    const answer = fromHash ? undefined : introSection;
+    const linked = fromHash ? `/${fromHash.key}` : hash === "where" ? "/where" : undefined;
+    const text = linked ?? SITE.intro.prompt;
+    const answer = linked ? undefined : introSection;
     if (reducedMotion()) {
       setIntroTyping(false);
       submit(text, answer, true);
