@@ -16,7 +16,7 @@ site:
 header:
   image: "profile-picture.jpg"
   name: "Joshua Beretta"
-  version: "v2026.11"
+  version: "v2026.12"
   subtitle: "Humanitarian Programs Lead · Kobo"
   path: "~/joshuaberetta.com"
 
@@ -53,6 +53,18 @@ sections:
       - Technical training across Africa, Latin America and Asia, in English and Spanish
       - Responsible use of AI in humanitarian data collection
 
+  - key: education
+    label: "Education"
+    hint: "degrees"
+    body: |
+      **MA International Humanitarian Action (NOHA)** · 2024 – 2026
+      - Rijksuniversiteit Groningen & Universidad de Deusto
+      - Erasmus Mundus scholarship
+
+      **BSc Mechanical Engineering** · 2014 – 2017
+      - University of Cape Town
+      - First Class Honours, class medals in mathematics and physics
+
   - key: experience
     label: "Experience"
     hint: "roles at Kobo and before"
@@ -67,9 +79,15 @@ sections:
       - **Mechanical Engineer** · 2018 – 2020
 
   - key: deployments
-    label: "Deployments"
-    hint: "emergency responses"
+    label: "Deployments & simulations"
+    hint: "emergency responses and exercises"
     body: |
+      **Kenya** · UNDAC Induction Course simulation · in country · Nov 2026
+      - Joined the faculty and exercise control team for OCHA's UNDAC Induction Course in Nairobi
+      - Built SIMEX Mail on site in two days to replace the exercise's email setup; it ran all simulation communications for 37 participants in 4 teams: 481 scenario injects and 873 team emails
+      - Added AI-suggested replies for the role-players answering teams, and ran a session on responsible AI in emergencies
+      - It has since grown into **SimexOS**, a platform for running humanitarian simulation exercises
+
       **Venezuela** · Caracas earthquake · remote · Jun – Jul 2026
       - Remote IM coordination with UNDAC, the Logistics and Health Clusters, MapAction and Atlas Logistique, on standby for in-country deployment
       - Adapted rapid impact, aerial, health facility and USAR assessment forms from earlier responses, localising the rapid impact assessment to Venezuelan Spanish
@@ -115,18 +133,6 @@ sections:
     files:
       - file: "research/Responsible Humanitarian AI - Shared Principles, Divergent Practice - Joshua Beretta.pdf"
         label: "Download thesis (PDF)"
-
-  - key: education
-    label: "Education"
-    hint: "degrees"
-    body: |
-      **MA International Humanitarian Action (NOHA)** · 2024 – 2026
-      - Rijksuniversiteit Groningen & Universidad de Deusto
-      - Erasmus Mundus scholarship
-
-      **BSc Mechanical Engineering** · 2014 – 2017
-      - University of Cape Town
-      - First Class Honours, class medals in mathematics and physics
 
   - key: trainings
     label: "Trainings"
