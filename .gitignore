@@ -10,6 +10,8 @@
 
 # production
 /build
+# a copy of the CV at a fixed address, made by scripts/cv.py
+/public/cv.pdf
 
 # misc
 .DS_Store

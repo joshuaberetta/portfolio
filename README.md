@@ -37,9 +37,18 @@ Everything on the page lives in [`src/content.yaml`](src/content.yaml). Edit tha
 - A section's optional `simple` replaces its `body` in the simple view, for text that mentions typing commands.
 - `intro` is the question typed in on first load and which section answers it. A link like `/#research` opens that section instead.
 - Put images and PDFs in `assets/` and refer to them by file name in an `image:` or `file:` field. Spaces in names are fine.
+- The CV download is made from the same file, so there's no second place to update. See below.
 - The build fails if a named file is missing or its capitalisation doesn't match the file on disk, so a broken link never gets deployed.
 
 With `npm run dev` running, changes to `content.yaml` show up in the browser straight away.
+
+## CV
+
+The PDF behind `/cv` is made from `src/content.yaml` on every deploy: `scripts/cv.py` runs the Typst template `scripts/cv.typ` before the site builds. Edit the content file, push, and both change. It's also at a fixed address, [joshuaberetta.com/cv.pdf](https://joshuaberetta.com/cv.pdf).
+
+- `cv` at the top of `content.yaml` holds what only the CV shows: summary, languages, contact links, and which sections it lists, in `order`.
+- A section's optional `cv` replaces its `body` in the CV. Only trainings use it, for the full list, so a new training goes in both lines, one above the other.
+- The PDF in `assets/cv/` is a copy for running the site locally and doesn't need updating by hand. To see the current one: `pip install typst`, then `python3 scripts/cv.py`.
 
 ## Project layout
 

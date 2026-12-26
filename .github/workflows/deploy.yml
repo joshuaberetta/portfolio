@@ -23,6 +23,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Make the CV from src/content.yaml, so it always matches the site
+      - run: python3 -m venv "$RUNNER_TEMP/typst"
+      - run: $RUNNER_TEMP/typst/bin/pip install typst==0.15.2
+      - run: $RUNNER_TEMP/typst/bin/python scripts/cv.py
       - run: npm ci
       - run: npm run build
       # SPA fallback: GitHub Pages serves 404.html for unknown paths

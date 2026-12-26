@@ -6,8 +6,6 @@
 
 site:
   title: "Joshua Beretta"
-  # Where `! wget cv.pdf` sends people for the latest CV.
-  cv: "https://cv.joshuaberetta.com"
   # GoatCounter site code for visitor counts (stats at
   # https://<code>.goatcounter.com). Leave empty to turn counting off.
   goatcounter: "joshuaberetta"
@@ -31,6 +29,21 @@ intro:
 # Window name in the tmux status bar.
 window: "joshua"
 
+# The CV download is made from this file on every deploy (scripts/cv.typ), so
+# there's nothing else to edit: it lists the sections below in `order`, using
+# each one's `cv` text if it has one and its `body` if not. What's here is
+# only in the CV. The file is public: no phone number, birth date or address.
+cv:
+  email: "me@joshuaberetta.com"
+  links:
+    - "https://joshuaberetta.com"
+    - "https://linkedin.com/in/joshuaberetta"
+    - "https://github.com/joshuaberetta"
+  summary: |
+    Humanitarian technology professional who leads Kobo's humanitarian programs: partnerships with UN agencies, INGOs and governments working in crisis contexts. Started out as a mechanical engineer, became a core backend developer at Kobo, and has since supported emergency responses in the field and remotely. Delivers technical training across Africa, Latin America and Asia, in English and Spanish, with a focus on the responsible use of AI in humanitarian data collection.
+  languages: "**English** · mother tongue    **Spanish** · B2"
+  order: [experience, deployments, education, research, trainings, volunteering]
+
 # The menu. Each section becomes an option; choosing it "streams" the body.
 #
 # body is light markdown:
@@ -38,6 +51,7 @@ window: "joshua"
 #   lines starting with "- " are bullets, a blank line is a paragraph break
 # simple (optional) replaces body in the simple view, for text that mentions
 # typing commands.
+# cv (optional) replaces body in the CV, for more detail than the site needs.
 # files (optional) are downloads listed after the body; `file` is in assets/.
 sections:
   - key: about
@@ -122,8 +136,8 @@ sections:
       - Built Kobo-in-a-box (an offline Kobo server on a laptop, piloted in the field), a geocoder that adds p-codes, and secure data sharing between agencies
 
   - key: research
-    label: "Research"
-    hint: "MA thesis"
+    label: "Research & talks"
+    hint: "MA thesis, talks and an interview"
     body: |
       **Responsible Humanitarian AI: Shared Principles, Divergent Practice**
       *MA International Humanitarian Action (NOHA), University of Groningen, 2026*
@@ -137,6 +151,11 @@ sections:
       - Both see AI as inevitable given the scale of need, and both admit the sector isn't ready to use it responsibly yet
 
       The thesis proposes six components for bridging the two groups: a starting point for moving humanitarian AI ethics from principles to practice.
+
+      **Talks and interviews**
+      - **Global Digital Health Forum, Bangkok** · Dec 2026 · co-ran a workshop on AI-assisted qualitative data with KoboToolbox
+      - **Humanitarian Leadership Academy** · Sep 2026 · [interview on humanitarian AI, seen from Colombia](https://www.humanitarianleadershipacademy.org/resources/humanitarian-ai-research-in-action-a-humanitarian-technologists-view-from-colombia/)
+      - **HNPW, Geneva** · Mar 2026 · human-in-the-loop AI, from data collection to analysis, with Data Friendly Space
     files:
       - file: "research/Responsible Humanitarian AI - Shared Principles, Divergent Practice - Joshua Beretta.pdf"
         label: "Download thesis (PDF)"
@@ -146,12 +165,47 @@ sections:
     hint: "workshops I've run"
     body: |
       KoboToolbox and AI-for-humanitarians trainings, in person and online:
-      - **2025** · Santo Domingo, Bogotá, Dili, Dar es Salaam, Kabul, Buenos Aires
+      - **2026** · Addis Ababa, Nairobi, Bangkok, remote
+      - **2025** · Santo Domingo, Bogotá, Dili, Dar es Salaam, Kabul, remote
       - **2024** · Bogotá, Lima, Buenos Aires
       - **2023** · Jijiga, Ankara, Amman, remote
       - **2022** · Warsaw, remote
 
       For UNHCR, IFRC, FAO, the Gates Foundation, R4V and national partners, in English, Spanish, Tetum and Russian (with translation).
+    # The full list, for the CV. A new training goes here and in the line above.
+    cv: |
+      **2026**
+      - **Global Digital Health Forum** · Bangkok, Thailand · AI-assisted qualitative data workshop · English
+      - **UNDAC Induction Course** · Nairobi, Kenya · session on responsible AI in emergencies · English
+      - **Venezuela earthquake response** · remote · introductory training for 200+ people from local organisations · Spanish
+      - **AI form-building workshop** · Addis Ababa, Ethiopia · 2 days · English
+
+      **2025**
+      - **DIEPI**, epidemiology directorate · Santo Domingo, Dominican Republic · Spanish
+      - **GTLo**, localisation working group · Bogotá, Colombia · KoboToolbox and introduction to AI for humanitarians · Spanish
+      - **Cruz Vermelha de Timor-Leste** · Dili, Timor-Leste · KoboToolbox and introduction to AI for humanitarians · English and Tetum
+      - **UNTL** · Dili, Timor-Leste · English
+      - **FAO, Tanzania NPPO and SADC** · Dar es Salaam, Tanzania · 5 days · English
+      - **Gates Foundation and GPEI** · Kabul, Afghanistan · English
+      - **UNHCR Buenos Aires** · remote · Spanish
+
+      **2024**
+      - **R4V / GIFMM** · Bogotá, Colombia · Spanish
+      - **Pontificia Universidad Javeriana** · Bogotá, Colombia · Spanish
+      - **R4V / GTRM** · Lima, Peru · Spanish
+      - **UNHCR** · Buenos Aires, Argentina · English
+
+      **2023**
+      - **Somali Regional Truth and Reconciliation Commission** · Jijiga, Ethiopia · English
+      - **SGDD** · Ankara, Türkiye · English
+      - **Gates Foundation** · Amman, Jordan, and two remote trainings for partner agencies · English
+      - **SCI** · remote · English
+      - **ACF** · remote · advanced KoboToolbox · English
+
+      **2022**
+      - **IFRC** · Warsaw, Poland · 2 days · English, with Russian translation
+      - **UNHCR** · Warsaw, Poland, and remote · English
+      - **Arsht-Rock** · remote · English
 
   - key: volunteering
     label: "Volunteering"
@@ -249,4 +303,13 @@ sections:
       - **github** · [github.com/joshuaberetta](https://www.github.com/joshuaberetta)
       - **linkedin** · [linkedin.com/in/joshuaberetta](https://www.linkedin.com/in/joshuaberetta/)
       - **photos** · [flickr.com/photos/joshuaberetta](https://www.flickr.com/photos/joshuaberetta/albums)
-      - **cv** · [cv.joshuaberetta.com](https://cv.joshuaberetta.com)
+
+  # Last, so the number keys for the other sections don't move.
+  - key: cv
+    label: "CV"
+    hint: "the full version, as a PDF"
+    body: |
+      This page in a few printable pages, with the full list of trainings. It's made from this site, so it's as up to date as what you're reading.
+    files:
+      - file: "cv/Joshua Beretta - CV.pdf"
+        label: "Download CV (PDF)"

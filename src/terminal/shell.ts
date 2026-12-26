@@ -76,22 +76,25 @@ const help = (): ShellResult => ({
     "",
     "**shell** · start with `!` to run a command",
     "- `! ls` · see what's here",
-    "- `! wget thesis.pdf` · download the thesis",
+    "- `! wget cv.pdf` · download my CV (or `thesis.pdf`)",
     "- `! tmux` · split the screen into more sessions",
     "",
     "*…and a few hidden ones. It's a shell, try things.*",
   ].join("\n"),
 });
 
-const thesis = SITE.sections.flatMap((s) => s.files ?? [])[0];
+const download = (key: string) => SITE.sections.find((s) => s.key === key)?.files?.[0];
+/** What `! wget` can fetch, by the short name `! ls` shows. */
+const downloads = Object.entries({ "thesis.pdf": download("research"), "cv.pdf": download("cv") })
+  .flatMap(([name, file]) => (file ? [{ name, ...file }] : []));
 const files = [
   ...SITE.sections.map((s) => `${s.key}.md`),
-  ...(thesis ? ["thesis.pdf"] : []),
-  ...(SITE.site.cv ? ["cv.pdf"] : []),
+  ...downloads.map((d) => d.name),
 ];
 
-function megabytes(bytes: number) {
-  return `${(bytes / 1024 / 1024).toFixed(1)}M`;
+function size(bytes: number) {
+  const mb = bytes / 1024 / 1024;
+  return mb < 1 ? `${Math.round(bytes / 1024)}K` : `${mb.toFixed(1)}M`;
 }
 
 /** Fake wget output, then hand the real download to the caller. */
@@ -104,32 +107,21 @@ function wget(name: string | undefined): ShellResult {
     .slice(0, 19)
     .replace("T", " ");
   const started = `--${stamp}--  https://joshuaberetta.com/${file}`;
-  if (file === "thesis.pdf" && thesis) {
+  const found = downloads.find((d) => d.name === file);
+  if (found) {
     return {
       md: [
         `\`${started}\``,
         "Resolving joshuaberetta.com… connected.",
         "HTTP request sent, awaiting response… **200 OK**",
-        `Length: ${thesis.fileSize} (${megabytes(thesis.fileSize)}) [application/pdf]`,
-        `Saving to: *‘${thesis.fileName}’*`,
+        `Length: ${found.fileSize} (${size(found.fileSize)}) [application/pdf]`,
+        `Saving to: *‘${found.fileName}’*`,
         "",
-        `\`thesis.pdf  100%[===================>]  ${megabytes(thesis.fileSize)}  in 0.4s\``,
+        `\`${file}  100%[===================>]  ${size(found.fileSize)}  in 0.4s\``,
         "",
-        `Saved. If nothing downloaded, [grab it here](${thesis.file}).`,
+        `Saved. If nothing downloaded, [grab it here](${found.file}).`,
       ].join("\n"),
-      fetch: { href: thesis.file, fileName: thesis.fileName },
-    };
-  }
-  if (file === "cv.pdf" && SITE.site.cv) {
-    return {
-      md: [
-        `\`${started}\``,
-        "HTTP request sent, awaiting response… **302 Found**",
-        `Location: [${SITE.site.cv}](${SITE.site.cv}) [following]`,
-        "",
-        "The CV lives on its own site, always up to date. Opened it in a new tab: the PDF is behind its download button.",
-      ].join("\n"),
-      fetch: { href: SITE.site.cv },
+      fetch: { href: found.file, fileName: found.fileName },
     };
   }
   return {
