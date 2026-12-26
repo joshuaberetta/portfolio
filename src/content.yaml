@@ -40,7 +40,7 @@ cv:
     - "https://linkedin.com/in/joshuaberetta"
     - "https://github.com/joshuaberetta"
   summary: |
-    Humanitarian technology professional who leads Kobo's humanitarian programs: partnerships with UN agencies, INGOs and governments working in crisis contexts. Started out as a mechanical engineer, became a core backend developer at Kobo, and has since supported emergency responses in the field and remotely. Delivers technical training across Africa, Latin America and Asia, in English and Spanish, with a focus on the responsible use of AI in humanitarian data collection.
+    Humanitarian technology professional and entrepreneur who leads Kobo's humanitarian programs: partnerships with UN agencies, INGOs and governments working in crisis contexts. Started out as a mechanical engineer, became a core backend developer at Kobo, and has since supported emergency responses in the field and remotely. Delivers technical training across Africa, Latin America and Asia, in English and Spanish, with a focus on the responsible use of AI in humanitarian data collection.
   languages: "**English** · mother tongue    **Spanish** · B2"
   order: [experience, deployments, education, research, trainings, volunteering]
 
@@ -58,7 +58,7 @@ sections:
     label: "About"
     hint: "who I am and what I do"
     body: |
-      I'm **Joshua Beretta**, a humanitarian technology professional based *nowhere* (I live out of a backpack, wherever the work or life takes me), trying to do some good in this chaotic world we live in.
+      I'm **Joshua Beretta**, a humanitarian technology professional and entrepreneur based *nowhere* (I live out of a backpack, wherever the work or life takes me), trying to do some good in this chaotic world we live in.
 
       I started out as a mechanical engineer, became a core backend developer at [Kobo](https://www.kobotoolbox.org), and now lead Kobo's humanitarian programs: partnerships with UN agencies, INGOs and governments working in crisis contexts.
 
