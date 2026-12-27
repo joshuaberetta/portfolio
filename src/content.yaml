@@ -104,10 +104,15 @@ sections:
     hint: "emergency responses and exercises"
     body: |
       **Kenya** · UNDAC Induction Course simulation · in country · Nov 2026
-      - Joined the faculty and exercise control team for OCHA's UNDAC Induction Course in Nairobi
-      - Built SIMEX Mail on site in two days to replace the exercise's email setup; it ran all simulation communications for 37 participants in 4 teams: 481 scenario injects and 873 team emails
-      - Added AI-suggested replies for the role-players answering teams, and ran a session on responsible AI in emergencies
-      - It has since grown into **SimexOS**, a platform for running humanitarian simulation exercises
+      - Joined the faculty and exercise control team for OCHA's UNDAC Induction Course in Nairobi, and ran a session on responsible AI in emergencies
+      - Built SIMEX Mail, the first version of SimexOS, on site in two days to replace the exercise's email setup; it ran all simulation communications for 37 participants in 4 teams: 481 scenario injects and 873 team emails
+
+      **SimexOS** · simulation platform · Nov 2026 – now
+      - Designed and built at Kobo to run a whole humanitarian simulation from one place. Open source, with a public demo at [humex.org](https://humex.org)
+      - Teams get their own mail, chat, calendar, shared drive, AI assistant and scenario websites, on a laptop or phone, and mail and chat keep working offline
+      - Role-players answer as governments, agencies and the press from one shared desk. AI characters can answer too, each in role and with a memory of each team
+      - Exercise control sends each event on schedule, sees live what every team has read, answered and missed, and tracks progress against the learning objectives
+      - AI reads each reply and document, flags problems, suggests scores and drafts a debrief report for each team. People do the grading
 
       **Venezuela** · Caracas earthquake · remote · Jun – Jul 2026
       - Remote IM coordination with UNDAC, the Logistics and Health Clusters, MapAction and Atlas Logistique, on standby for in-country deployment
